@@ -1,0 +1,17 @@
+Latihan 1
+Menengah
+- Tema gelap: Cookie, karena hanya berupa preferensi tampilan ringan yang tidak sensitif dan perlu langsung terbaca di browser sebelum login.
+- Isi keranjang: Session + Database, karena saat masih tamu data hanya perlu disimpan sementara di session, lalu dipindahkan ke database saat login agar tersimpan permanen.
+- Password: Database, karena kredensial bersifat sensitif dan permanen sehingga harus disimpan di server dalam bentuk ter-hash demi keamanan.
+- Jumlah kunjungan: Cookie (atau Database), karena cookie dapat mencatat riwayat kunjungan berulang per browser dengan masa berlaku tertentu, 
+  sedangkan database dipakai jika ingin merekap total kunjungan secara terpusat.
+- Role user: Session (dengan acuan Database), karena hak akses harus divalidasi di sisi server agar tidak bisa dimanipulasi oleh pengguna melalui browser.
+
+Tantangan
+Isi keranjang tamu hilang saat browser ditutup karena ID sesi seperti PHPSESSID 
+disimpan sebagai session cookie yang otomatis terhapus ketika browser ditutup, 
+sehingga saat dibuka kembali server akan membentuk sesi baru dengan keranjang 
+yang kosong. Sebaliknya, isi keranjang tetap ada setelah login karena data 
+keranjang telah dimigrasikan dan disimpan secara permanen di dalam database 
+berdasarkan akun pengguna, sehingga data tersebut dapat dimuat kembali setiap 
+kali pengguna berhasil login.
