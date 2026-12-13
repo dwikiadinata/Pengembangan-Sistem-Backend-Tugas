@@ -1,0 +1,20 @@
+POSTMAN
+Skenario                    | Hasil Diharapkan          | Hasil Aktual
+----------------------------+---------------------------+----------------------------
+POST LOGIN                  | 200 OK                    | 200 OK
+GET BUKU                    | 200 OK                    | 200 OK
+POST BUKU                   | 201 Created               | 201 Created
+PUT BUKU                    | 201 Created               | 201 Created
+POST PASSWORD SALAH         | 401 Unauthorized          | 401 Unauthorized
+POST BUKU TANPA BEARER TOKEN| 401 Unauthorized          | 401 Unauthorized
+POST TAHUN TIDAK 4 DIGIT    | 422 Unprocessable Entity  | 422 Unprocessable Entity
+GET ID TIDAK ADA            | 404 Not Found             | 404 Not Found
+----------------------------+------------------+-------------------------------------
+
+CURL
+Skenario  | Hasil Diharapkan   | Hasil Aktual
+----------+--------------------+-------------
+POST LOGIN| 200 OK             | 200 OK
+GET BUKU  | 200 OK             | 200 OK
+POST BUKU | 201 Created        | 201 Created
+----------+--------------------+-------------
